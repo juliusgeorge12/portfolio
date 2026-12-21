@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "./styles/global.css";
+@import "./styles/project-artwork.css";
+
+@theme {
+  --color-ink: #0c0d12;
+  --color-panel: #14151d;
+  --color-paper: #f0eff5;
+  --color-muted: #a4a2b1;
+  --color-lilac: #c4b5fd;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+}
