@@ -22,7 +22,7 @@ export default function ProcessSection() {
             <Reveal
               as="li"
               className="grid gap-3 py-5 sm:grid-cols-[55px_1fr_1.15fr] sm:items-start sm:gap-5 sm:py-6"
-              delay={index * 70}
+              delay={index * 110}
               key={step.number}
               variant={index % 2 === 0 ? "fromRight" : "fade"}
             >

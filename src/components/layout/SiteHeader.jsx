@@ -17,8 +17,11 @@ export default function SiteHeader() {
     <motion.header
       animate={{ opacity: 1, y: 0 }}
       className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-ink/90 backdrop-blur-xl"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -14 }}
+      transition={{
+        duration: shouldReduceMotion ? 0.55 : 0.75,
+        ease: [0.16, 1, 0.3, 1],
+      }}
     >
       <nav
         aria-label="Main navigation"
@@ -69,10 +72,13 @@ export default function SiteHeader() {
           <motion.div
             animate={{ opacity: 1, y: 0 }}
             className="border-t border-white/[0.07] bg-ink px-5 py-5 md:hidden"
-            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             key="mobile-navigation"
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            transition={{
+              duration: shouldReduceMotion ? 0.35 : 0.3,
+              ease: [0.16, 1, 0.3, 1],
+            }}
           >
             <div className="mx-auto flex max-w-310 flex-col gap-1">
               {navigation.map((item) => (

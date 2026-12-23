@@ -53,7 +53,7 @@ export default function AboutPage() {
               <Reveal
                 as="li"
                 className="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:gap-6"
-                delay={index * 65}
+                delay={index * 100}
                 key={`${job.company}-${job.period}`}
                 variant={index % 2 === 0 ? "fromRight" : "fade"}
               >
@@ -101,7 +101,7 @@ export default function AboutPage() {
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((group, index) => (
               <Reveal
-                delay={(index % 3) * 70}
+                delay={(index % 3) * 100}
                 key={group.name}
                 variant={index % 2 === 0 ? "rise" : "scale"}
               >

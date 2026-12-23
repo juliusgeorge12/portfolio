@@ -26,7 +26,7 @@ export default function FeaturedProjectsSection() {
         <div className="grid gap-x-5 gap-y-10 md:grid-cols-2 lg:gap-x-6 lg:gap-y-12">
           {projects.slice(0, 4).map((project, index) => (
             <Reveal
-              delay={(index % 2) * 100}
+              delay={(index % 2) * 140}
               key={project.slug}
               variant={index % 2 === 0 ? "fromLeft" : "fromRight"}
             >

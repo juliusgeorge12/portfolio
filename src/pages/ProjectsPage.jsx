@@ -30,7 +30,7 @@ export default function ProjectsPage() {
         <div className="mx-auto grid max-w-[1240px] gap-x-5 gap-y-12 md:grid-cols-2 lg:gap-x-6 lg:gap-y-14">
           {projects.map((project, index) => (
             <Reveal
-              delay={(index % 2) * 90}
+              delay={(index % 2) * 130}
               key={project.slug}
               variant={index % 2 === 0 ? "fromLeft" : "fromRight"}
             >
