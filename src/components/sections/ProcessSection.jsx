@@ -1,11 +1,12 @@
 import { processSteps } from "../../data/portfolio.js";
+import Reveal from "../ui/Reveal.jsx";
 import SectionLabel from "../ui/SectionLabel.jsx";
 
 export default function ProcessSection() {
   return (
     <section className="section-space px-5 sm:px-8 lg:px-12" id="approach">
       <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div>
+        <Reveal variant="fromLeft">
           <SectionLabel className="mb-4">HOW I WORK</SectionLabel>
           <h2 className="section-title max-w-[430px]">
             Thoughtful from{" "}
@@ -15,12 +16,15 @@ export default function ProcessSection() {
             I keep decisions visible, progress reviewable, and communication
             straightforward—so the result is something your team can own.
           </p>
-        </div>
+        </Reveal>
         <ol className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {processSteps.map((step) => (
-            <li
+          {processSteps.map((step, index) => (
+            <Reveal
+              as="li"
               className="grid gap-3 py-5 sm:grid-cols-[55px_1fr_1.15fr] sm:items-start sm:gap-5 sm:py-6"
+              delay={index * 70}
               key={step.number}
+              variant={index % 2 === 0 ? "fromRight" : "fade"}
             >
               <span className="pt-1 font-mono text-[10px] text-lilac">
                 {step.number} /
@@ -31,7 +35,7 @@ export default function ProcessSection() {
               <p className="text-[13px] leading-6 text-muted">
                 {step.description}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

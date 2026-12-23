@@ -5,6 +5,7 @@ export const profile = {
   email: "juliusarise1234@gmail.com",
   phone: "+2348079496431",
   yearsExperience: "4+",
+  introVideoUrl: "",
   github: "https://github.com/juliusgeorge12",
   linkedIn: "https://linkedin.com/in/shining-george",
   resumeUrl: "/George-Ivwrighreburhonse-Software-Engineer-Resume.pdf",
@@ -26,10 +27,16 @@ export const navigation = [
 export const featuredTechnologies = [
   "PHP / Laravel",
   "Node.js / TypeScript",
+  "ExpressJS & NestJS",
   "REST APIs",
   "React & Vue",
   "PostgreSQL / MySQL",
   "Docker / AWS",
+  "Kubernetes",
+  "WebSockets / Event-driven architecture",
+  "Redis / Elasticsearch",
+  "Prisma / TypeORM",
+  "TDD / PHPUnit / Jest",
 ];
 
 export const homeMetrics = [

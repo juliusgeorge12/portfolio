@@ -25,7 +25,7 @@ export default function SiteLayout() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main" className="min-h-screen pt-[76px]">
+      <main id="main" className="min-h-screen pt-19">
         <Outlet />
       </main>
       <SiteFooter />

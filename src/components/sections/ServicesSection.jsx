@@ -1,11 +1,12 @@
 import { services } from "../../data/portfolio.js";
+import Reveal from "../ui/Reveal.jsx";
 import SectionLabel from "../ui/SectionLabel.jsx";
 
 export default function ServicesSection() {
   return (
     <section className="section-space px-5 sm:px-8 lg:px-12" id="services">
       <div className="mx-auto max-w-[1240px]">
-        <div className="section-heading mb-10 sm:mb-14">
+        <Reveal className="section-heading mb-10 sm:mb-14" variant="fade">
           <div>
             <SectionLabel className="mb-4">WHAT I BRING</SectionLabel>
             <h2 className="section-title max-w-[660px]">
@@ -17,13 +18,11 @@ export default function ServicesSection() {
             From the database to the interface, I help teams ship dependable
             features and improve the systems behind them.
           </p>
-        </div>
+        </Reveal>
         <div className="grid gap-3 md:grid-cols-3">
-          {services.map((service) => (
-            <article
-              className="group flex min-h-[275px] flex-col rounded-2xl border border-white/[0.08] bg-panel/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lilac/25 hover:bg-panel sm:p-7"
-              key={service.number}
-            >
+          {services.map((service, index) => (
+            <Reveal delay={index * 90} key={service.number} variant="rise">
+              <article className="group flex min-h-[275px] flex-col rounded-2xl border border-white/[0.08] bg-panel/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lilac/25 hover:bg-panel sm:p-7">
               <div className="mb-8 flex items-center justify-between">
                 <span className="font-mono text-[10px] text-paper/35">
                   / {service.number}
@@ -48,7 +47,8 @@ export default function ServicesSection() {
                   </span>
                 ))}
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

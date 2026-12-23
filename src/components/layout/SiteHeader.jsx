@@ -1,21 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { navigation, profile } from "../../data/portfolio.js";
 import ArrowIcon from "../icons/ArrowIcon.jsx";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname, location.hash]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-ink/90 backdrop-blur-xl">
+    <motion.header
+      animate={{ opacity: 1, y: 0 }}
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-ink/90 backdrop-blur-xl"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-12"
+        className="mx-auto flex h-19 max-w-310 items-center justify-between px-5 sm:px-8 lg:px-12"
       >
         <Link
           aria-label={`${profile.name} home`}
@@ -50,33 +57,42 @@ export default function SiteHeader() {
           onClick={() => setMenuOpen(!menuOpen)}
           type="button"
         >
-          <span className="relative block h-3.5 w-[18px]">
+          <span className="relative block h-3.5 w-4.5">
             <span className={`menu-line top-0 ${menuOpen ? "menu-line-first-open" : ""}`} />
-            <span className={`menu-line top-[6px] ${menuOpen ? "menu-line-middle-open" : ""}`} />
+            <span className={`menu-line top-1.5 ${menuOpen ? "menu-line-middle-open" : ""}`} />
             <span className={`menu-line top-3 ${menuOpen ? "menu-line-last-open" : ""}`} />
           </span>
         </button>
       </nav>
-      {menuOpen && (
-        <div className="border-t border-white/[0.07] bg-ink px-5 py-5 md:hidden">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-1">
-            {navigation.map((item) => (
-              <NavLink
-                className={({ isActive }) =>
-                  `rounded-lg px-3 py-3 text-sm transition-colors hover:bg-white/[0.04] ${
-                    isActive ? "text-lilac" : "text-paper/75 hover:text-paper"
-                  }`
-                }
-                key={item.to}
-                onClick={() => setMenuOpen(false)}
-                to={item.to}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
-        </div>
-      )}
-    </header>
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="border-t border-white/[0.07] bg-ink px-5 py-5 md:hidden"
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+            key="mobile-navigation"
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            <div className="mx-auto flex max-w-310 flex-col gap-1">
+              {navigation.map((item) => (
+                <NavLink
+                  className={({ isActive }) =>
+                    `rounded-lg px-3 py-3 text-sm transition-colors hover:bg-white/4 ${
+                      isActive ? "text-lilac" : "text-paper/75 hover:text-paper"
+                    }`
+                  }
+                  key={item.to}
+                  onClick={() => setMenuOpen(false)}
+                  to={item.to}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

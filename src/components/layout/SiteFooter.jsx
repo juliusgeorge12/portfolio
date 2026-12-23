@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 import { navigation, profile } from "../../data/portfolio.js";
 import ArrowIcon from "../icons/ArrowIcon.jsx";
+import Reveal from "../ui/Reveal.jsx";
 import SectionLabel from "../ui/SectionLabel.jsx";
 
 export default function SiteFooter() {
   return (
     <footer className="border-t border-white/[0.07] bg-[#0f1016] px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-[1240px]">
-        <div className="grid gap-8 border-b border-white/[0.08] py-9 sm:gap-9 md:grid-cols-[1.4fr_0.8fr_0.8fr] md:gap-10 md:py-10 lg:gap-16">
-          <div>
+      <div className="mx-auto max-w-310">
+        <div className="grid gap-8 border-b border-white/8 py-9 sm:gap-9 md:grid-cols-[1.4fr_0.8fr_0.8fr] md:gap-10 md:py-10 lg:gap-16">
+          <Reveal variant="fromLeft">
             <Link
               aria-label={`${profile.name} home`}
               className="font-sans text-[17px] font-bold tracking-[-0.08em] text-paper"
@@ -19,34 +20,38 @@ export default function SiteFooter() {
             <h2 className="mt-3 text-[13px] font-medium text-paper/75">
               {profile.name}
             </h2>
-            <p className="mt-2 max-w-[300px] text-[12px] leading-6 text-paper/45">
+            <p className="mt-2 max-w-75 text-[12px] leading-6 text-paper/45">
               {profile.footerNote}
             </p>
-          </div>
+          </Reveal>
 
-          <nav aria-label="Footer navigation">
-            <SectionLabel className="mb-4 !text-[9px]">NAVIGATION</SectionLabel>
-            <ul className="flex flex-col items-start gap-3">
-              {navigation.map((item) => (
-                <li key={item.to} className="text-[11px]">
-                  <Link className="footer-link" to={item.to}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Reveal as="div" variant="rise">
+            <nav aria-label="Footer navigation">
+              <SectionLabel className="mb-4 text-[9px]!">NAVIGATION</SectionLabel>
+              <ul className="flex flex-col items-start gap-3">
+                {navigation.map((item) => (
+                  <li key={item.to} className="text-[11px]">
+                    <Link className="footer-link" to={item.to}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </Reveal>
 
-          <nav aria-label="Social links">
-            <SectionLabel className="mb-4 !text-[9px]">SOCIAL</SectionLabel>
-            <div className="flex flex-col items-start gap-3">
-              <SocialLink href={profile.github} label="GitHub" />
-              <SocialLink href={profile.linkedIn} label="LinkedIn" />
-            </div>
-          </nav>
+          <Reveal variant="fromRight">
+            <nav aria-label="Social links">
+              <SectionLabel className="mb-4 text-[9px]!">SOCIAL</SectionLabel>
+              <div className="flex flex-col items-start gap-3">
+                <SocialLink href={profile.github} label="GitHub" />
+                <SocialLink href={profile.linkedIn} label="LinkedIn" />
+              </div>
+            </nav>
+          </Reveal>
         </div>
 
-        <div className="border-t border-white/[0.08] py-6">
+        <Reveal className="border-t border-white/8 py-6" variant="fade">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <Link
               aria-label={`${profile.name} home`}
@@ -68,7 +73,7 @@ export default function SiteFooter() {
               © {new Date().getFullYear()} {profile.name}. All rights reserved.
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

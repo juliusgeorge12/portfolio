@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { profile } from "../../data/portfolio.js";
 import ArrowIcon from "../icons/ArrowIcon.jsx";
+import Reveal from "../ui/Reveal.jsx";
 import SectionLabel from "../ui/SectionLabel.jsx";
 
 export default function ContactBanner() {
   return (
     <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-      <div className="contact-panel relative mx-auto max-w-[1240px] overflow-hidden rounded-[24px] border border-lilac/20 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-[76px]">
+      <Reveal className="contact-panel relative mx-auto max-w-[1240px] overflow-hidden rounded-[24px] border border-lilac/20 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-[76px]">
         <div className="contact-glow pointer-events-none absolute -right-20 -top-56 h-[520px] w-[520px] rounded-full blur-[100px]" />
         <div className="relative grid items-end gap-8 md:grid-cols-[1fr_auto] md:gap-12">
           <div>
@@ -28,7 +29,7 @@ export default function ContactBanner() {
             Get in touch <ArrowIcon className="h-[18px] w-[18px]" />
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
