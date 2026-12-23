@@ -14,48 +14,63 @@ export default function HeroSection() {
     <section className="relative overflow-hidden px-5 pb-20 pt-[72px] sm:px-8 sm:pb-24 sm:pt-[92px] lg:px-12 lg:pb-32 lg:pt-[108px]">
       <div className="hero-orb pointer-events-none absolute -right-52 top-24 h-[600px] w-[600px] rounded-full opacity-50 blur-[130px]" />
       <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-        <Reveal className="relative z-10">
-          <SectionLabel className="mb-6 flex items-center gap-3 sm:mb-8">
-            <span className="h-px w-9 bg-lilac" />
-            {profile.title.toUpperCase()}
-          </SectionLabel>
-          <h1 className="max-w-[740px] text-[clamp(2.85rem,7.3vw,6.45rem)] font-semibold leading-[0.99] tracking-[-0.075em] text-paper">
-            I build{" "}
-            <span className="hero-highlight relative inline-block text-lilac">
-              reliable software
-            </span>{" "}
-            for ambitious ideas.
-          </h1>
-          <p className="mt-7 max-w-[560px] text-[16px] leading-[1.8] text-muted sm:mt-8 sm:text-[18px]">
-            {profile.summary}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
-            <Link className="button-primary" to="/contact">
-              Let&apos;s work together <ArrowIcon className="h-[18px] w-[18px]" />
-            </Link>
-            <Link className="button-secondary" to="/projects">
-              Explore my work
-            </Link>
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.08] pt-6 sm:mt-14">
-            {homeMetrics.map((metric, index) => (
-              <div className="flex items-center gap-6" key={metric.label}>
-                {index > 0 && <span className="h-8 w-px bg-white/10" />}
-                <div>
-                  <span className="block text-[22px] font-semibold tracking-[-0.06em] text-paper">
-                    {metric.value}
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-paper/40">
-                    {metric.label}
-                  </span>
+        <div className="relative z-10">
+          <Reveal delay={0} duration={0.75} variant="fade">
+            <SectionLabel className="mb-6 flex items-center gap-3 sm:mb-8">
+              <span className="h-px w-9 bg-lilac" />
+              {profile.title.toUpperCase()}
+            </SectionLabel>
+          </Reveal>
+          <Reveal delay={100} duration={1}>
+            <h1 className="max-w-[740px] text-[clamp(2.85rem,7.3vw,6.45rem)] font-semibold leading-[0.99] tracking-[-0.075em] text-paper">
+              I build{" "}
+              <span className="hero-highlight relative inline-block text-lilac">
+                reliable software
+              </span>{" "}
+              for ambitious ideas.
+            </h1>
+          </Reveal>
+          <Reveal delay={230} duration={0.95}>
+            <p className="mt-7 max-w-[560px] text-[16px] leading-[1.8] text-muted sm:mt-8 sm:text-[18px]">
+              {profile.summary}
+            </p>
+          </Reveal>
+          <Reveal delay={360} duration={0.85} variant="scale">
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
+              <Link className="button-primary" to="/contact">
+                Let&apos;s work together <ArrowIcon className="h-[18px] w-[18px]" />
+              </Link>
+              <Link className="button-secondary" to="/projects">
+                Explore my work
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={500} duration={0.85} variant="fromLeft">
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.08] pt-6 sm:mt-14">
+              {homeMetrics.map((metric, index) => (
+                <div className="flex items-center gap-6" key={metric.label}>
+                  {index > 0 && <span className="h-8 w-px bg-white/10" />}
+                  <div>
+                    <span className="block text-[22px] font-semibold tracking-[-0.06em] text-paper">
+                      {metric.value}
+                    </span>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-paper/40">
+                      {metric.label}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
-            <span className="h-8 w-px bg-white/10" />
-            <ResumeButton className="min-h-10 px-4 text-[11px]" />
-          </div>
-        </Reveal>
-        <Reveal className="relative lg:pl-3" delay={140} variant="scale">
+              ))}
+              <span className="h-8 w-px bg-white/10" />
+              <ResumeButton className="min-h-10 px-4 text-[11px]" />
+            </div>
+          </Reveal>
+        </div>
+        <Reveal
+          className="relative lg:pl-3"
+          delay={240}
+          duration={1.05}
+          variant="scale"
+        >
           <BuildDiagram />
           <div className="absolute -bottom-5 left-5 rounded-full border border-white/10 bg-[#15161d] px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.13em] text-paper/50 shadow-xl sm:-left-5 sm:bottom-8">
             <span className="mr-2 text-lilac">✳</span>From requirements to production

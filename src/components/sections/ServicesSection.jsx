@@ -21,7 +21,7 @@ export default function ServicesSection() {
         </Reveal>
         <div className="grid gap-3 md:grid-cols-3">
           {services.map((service, index) => (
-            <Reveal delay={index * 90} key={service.number} variant="rise">
+            <Reveal delay={index * 130} key={service.number} variant="rise">
               <article className="group flex min-h-[275px] flex-col rounded-2xl border border-white/[0.08] bg-panel/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lilac/25 hover:bg-panel sm:p-7">
               <div className="mb-8 flex items-center justify-between">
                 <span className="font-mono text-[10px] text-paper/35">
