@@ -1,4 +1,5 @@
 import PageMeta from "../components/ui/PageMeta.jsx";
+import Reveal from "../components/ui/Reveal.jsx";
 import ResumeButton from "../components/ui/ResumeButton.jsx";
 import SectionLabel from "../components/ui/SectionLabel.jsx";
 import { profile } from "../data/portfolio.js";
@@ -14,7 +15,7 @@ export default function ContactPage() {
         <div className="contact-panel relative mx-auto max-w-[1240px] overflow-hidden rounded-[24px] border border-lilac/20 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-[76px]">
           <div className="contact-glow pointer-events-none absolute -right-20 -top-56 h-[520px] w-[520px] rounded-full blur-[100px]" />
           <div className="relative grid gap-12 lg:grid-cols-[1fr_0.7fr] lg:gap-20">
-            <div>
+            <Reveal variant="fromLeft">
               <SectionLabel className="mb-5">CONTACT</SectionLabel>
               <h1 className="page-title">
                 Let&apos;s make
@@ -32,8 +33,8 @@ export default function ContactPage() {
               >
                 Email me <span aria-hidden="true">↗</span>
               </a>
-            </div>
-            <div className="space-y-6 self-end">
+            </Reveal>
+            <Reveal className="space-y-6 self-end" variant="fromRight">
               <ContactLink href={`mailto:${profile.email}`} label="EMAIL">
                 {profile.email}
               </ContactLink>
@@ -47,7 +48,7 @@ export default function ContactPage() {
                 {profile.linkedIn.replace("https://", "")}
               </ContactLink>
               <ResumeButton className="mt-3" />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

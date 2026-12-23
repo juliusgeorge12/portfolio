@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import PageMeta from "../components/ui/PageMeta.jsx";
 import ProjectArtwork from "../components/portfolio/ProjectArtwork.jsx";
+import Reveal from "../components/ui/Reveal.jsx";
 import SectionLabel from "../components/ui/SectionLabel.jsx";
 import { profile, projects } from "../data/portfolio.js";
 import NotFoundPage from "./NotFoundPage.jsx";
@@ -21,7 +22,7 @@ export default function ProjectDetailPage() {
       />
       <article>
         <header className="page-intro px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-16 lg:px-12">
-          <div className="mx-auto max-w-[1000px]">
+          <Reveal className="mx-auto max-w-[1000px]" variant="fromLeft">
             <Link
               className="mb-10 inline-flex items-center gap-2 text-[12px] text-paper/50 transition-colors hover:text-lilac"
               to="/projects"
@@ -35,16 +36,16 @@ export default function ProjectDetailPage() {
             <p className="mt-6 max-w-[760px] text-[16px] leading-8 text-muted">
               {project.summary}
             </p>
-          </div>
+          </Reveal>
         </header>
         <div className="px-5 pb-16 sm:px-8 lg:px-12">
-          <div className="mx-auto max-w-[1000px]">
+          <Reveal className="mx-auto max-w-[1000px]" variant="scale">
             <ProjectArtwork project={project} />
-          </div>
+          </Reveal>
         </div>
         <section className="section-space border-y border-white/[0.06] bg-[#0f1016] px-5 sm:px-8 lg:px-12">
           <div className="mx-auto grid max-w-[1000px] gap-12 md:grid-cols-[1fr_0.7fr]">
-            <div>
+            <Reveal variant="fromLeft">
               <SectionLabel className="mb-4">OVERVIEW</SectionLabel>
               <h2 className="mb-5 text-[24px] font-semibold tracking-[-0.05em] text-paper">
                 The work
@@ -63,8 +64,8 @@ export default function ProjectDetailPage() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <aside className="space-y-8">
+            </Reveal>
+            <Reveal as="aside" className="space-y-8" variant="fromRight">
               {project.stats.length > 0 && (
                 <div>
                   <SectionLabel className="mb-4">OUTCOMES</SectionLabel>
@@ -93,7 +94,7 @@ export default function ProjectDetailPage() {
                   ))}
                 </div>
               </div>
-            </aside>
+            </Reveal>
           </div>
         </section>
       </article>

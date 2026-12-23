@@ -6,6 +6,7 @@ import {
 } from "../../data/portfolio.js";
 import ArrowIcon from "../icons/ArrowIcon.jsx";
 import ResumeButton from "../ui/ResumeButton.jsx";
+import Reveal from "../ui/Reveal.jsx";
 import SectionLabel from "../ui/SectionLabel.jsx";
 
 export default function HeroSection() {
@@ -13,7 +14,7 @@ export default function HeroSection() {
     <section className="relative overflow-hidden px-5 pb-20 pt-[72px] sm:px-8 sm:pb-24 sm:pt-[92px] lg:px-12 lg:pb-32 lg:pt-[108px]">
       <div className="hero-orb pointer-events-none absolute -right-52 top-24 h-[600px] w-[600px] rounded-full opacity-50 blur-[130px]" />
       <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-        <div className="relative z-10">
+        <Reveal className="relative z-10">
           <SectionLabel className="mb-6 flex items-center gap-3 sm:mb-8">
             <span className="h-px w-9 bg-lilac" />
             {profile.title.toUpperCase()}
@@ -53,13 +54,13 @@ export default function HeroSection() {
             <span className="h-8 w-px bg-white/10" />
             <ResumeButton className="min-h-10 px-4 text-[11px]" />
           </div>
-        </div>
-        <div className="relative lg:pl-3">
+        </Reveal>
+        <Reveal className="relative lg:pl-3" delay={140} variant="scale">
           <BuildDiagram />
           <div className="absolute -bottom-5 left-5 rounded-full border border-white/10 bg-[#15161d] px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.13em] text-paper/50 shadow-xl sm:-left-5 sm:bottom-8">
             <span className="mr-2 text-lilac">✳</span>From requirements to production
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
